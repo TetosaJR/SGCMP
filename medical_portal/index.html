@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGCMP - Salud a tu alcance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> SGCMP
+        </div>
+        <nav id="nav-menu" style="display: flex; align-items: center; gap: 15px;">
+            <div id="google_translate_element"></div>
+            <button class="nav-btn" data-i18n="nav-home" onclick="navigateTo('home')">Inicio</button>
+            <button class="nav-btn" data-i18n="nav-about" onclick="navigateTo('about')">Sobre Nosotros</button>
+            <button class="nav-btn" data-i18n="nav-doctors" onclick="navigateTo('doctors')">Nuestros Médicos</button>
+            <button class="nav-btn" data-i18n="nav-meds" onclick="navigateTo('medications')">Medicamentos</button>
+            <button class="nav-btn-emergency" data-i18n="nav-emergency" onclick="navigateTo('emergency')"><i class="fa-solid fa-truck-medical"></i> Emergencias</button>
+            <div class="notif-container">
+                <button class="notif-btn" onclick="toggleNotifications()" aria-label="Notificaciones">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notif-badge" id="notif-badge-el">3</span>
+                </button>
+                <div class="notif-dropdown" id="notif-dropdown">
+                    <div style="padding: 1rem; font-weight: 700; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <span>Notificaciones</span>
+                        <span onclick="markAllAsRead()" style="color: var(--primary); cursor: pointer; font-size: 0.8rem; font-weight: 600;">Marcar todo como leído</span>
+                    </div>
+                    <div id="notif-list">
+                        <div class="notif-item">
+                            <div class="notif-icon"><i class="fa-solid fa-file-prescription"></i></div>
+                            <div>
+                                <strong>Nueva receta disponible</strong>
+                                <p style="color: var(--text-muted); font-size: 0.75rem;">El Dr. Martínez ha firmado su receta de Amoxicilina.</p>
+                            </div>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div>
+                                <strong>Recordatorio de cita</strong>
+                                <p style="color: var(--text-muted); font-size: 0.75rem;">Mañana a las 10:00 tiene cita con Cardiología.</p>
+                            </div>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-icon"><i class="fa-solid fa-flask"></i></div>
+                            <div>
+                                <strong>Resultados de laboratorio</strong>
+                                <p style="color: var(--text-muted); font-size: 0.75rem;">Sus análisis de sangre ya están disponibles para consulta.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lang-selector" style="flex-shrink: 0;">
+                <button class="lang-btn-current" id="current-lang-btn">🇪🇸</button>
+                <div class="lang-dropdown">
+                    <div class="lang-option" onclick="changeLanguage('es')"><span>🇪🇸</span> Español</div>
+                    <div class="lang-option" onclick="changeLanguage('en')"><span>🇺🇸</span> English</div>
+                    <div class="lang-option" onclick="changeLanguage('fr')"><span>🇫🇷</span> Français</div>
+                    <div class="lang-option" onclick="changeLanguage('de')"><span>🇩🇪</span> Deutsch</div>
+                </div>
+            </div>
+            <button id="theme-toggle" class="nav-btn" onclick="toggleTheme()" title="Cambiar tema" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg-gradient-1); color: var(--primary);">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="app-container">
+        <!-- Pantalla Sobre Nosotros -->
+        <section id="view-about" class="view">
+            <div style="max-width: 900px; margin: 0 auto; padding: 2rem;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h1 style="color: var(--primary-dark); font-size: 2.8rem; margin-bottom: 1rem;"><i class="fa-solid fa-hospital"></i> Sobre SGCMP</h1>
+                    <p style="font-size: 1.2rem; color: var(--text-muted);">Cuidando de la salud en La Rioja con tecnología de vanguardia y cercanía humana.</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <div style="background: var(--card-bg); padding: 2.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow); border: var(--glass-border); transition: transform 0.3s;">
+                        <div style="background: var(--primary-light); color: white; width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 style="color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.4rem;">Nuestra Misión</h3>
+                        <p style="color: var(--text-main); line-height: 1.7;">Proporcionar una atención médica de excelencia, integrando los últimos avances tecnológicos para ofrecer diagnósticos precisos y un trato inmejorable a todos nuestros pacientes.</p>
+                    </div>
+                    
+                    <div style="background: var(--card-bg); padding: 2.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow); border: var(--glass-border); transition: transform 0.3s;">
+                        <div style="background: var(--secondary); color: white; width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h3 style="color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.4rem;">Nuestra Visión</h3>
+                        <p style="color: var(--text-main); line-height: 1.7;">Ser el centro médico de referencia en La Rioja, reconocido por su innovación digital, la calidad de sus profesionales y su compromiso inquebrantable con el bienestar de la comunidad.</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--card-bg); padding: 3rem; border-radius: var(--border-radius); box-shadow: var(--shadow); border: var(--glass-border); margin-bottom: 3rem;">
+                    <h2 style="color: var(--primary-dark); margin-bottom: 1.5rem; font-size: 1.8rem;"><i class="fa-solid fa-user-doctor"></i> Nuestro Equipo Médico</h2>
+                    <p style="color: var(--text-main); line-height: 1.7; margin-bottom: 2rem;">Contamos con un equipo multidisciplinar de especialistas altamente cualificados. Doctores expertos lideran departamentos clave para asegurar que tu salud esté siempre en las mejores manos posibles.</p>
+                    
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <span style="background: var(--primary-light); color: white; padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">Medicina General</span>
+                        <span style="background: var(--primary-light); color: white; padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">Pediatría</span>
+                        <span style="background: var(--primary-light); color: white; padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">Cardiología</span>
+                        <span style="background: var(--primary-light); color: white; padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">Traumatología</span>
+                        <span style="background: var(--primary-light); color: white; padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">Dermatología</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla Nuestros Médicos -->
+        <section id="view-doctors" class="view">
+            <div style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h1 style="color: var(--primary-dark); font-size: 2.5rem; margin-bottom: 1rem;"><i class="fa-solid fa-user-doctor"></i> Nuestros Especialistas</h1>
+                    <p style="font-size: 1.1rem; color: var(--text-muted);">Conoce al excelente equipo humano y profesional que cuidará de tu salud.</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+                    <!-- Dr. Martínez -->
+                    <div class="staff-card">
+                        <div class="staff-icon doc"><i class="fa-solid fa-stethoscope"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Dr. Martínez</h3>
+                            <span class="staff-specialty">Medicina General</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-graduation-cap"></i>Univ. de La Rioja</li>
+                                <li><i class="fa-solid fa-certificate"></i>Especialista en Medicina Familiar</li>
+                                <li><i class="fa-solid fa-award"></i>15+ años de experiencia</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dra. Gómez -->
+                    <div class="staff-card">
+                        <div class="staff-icon doc"><i class="fa-solid fa-baby"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Dra. Gómez</h3>
+                            <span class="staff-specialty spec-ped">Pediatría</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-graduation-cap"></i>Univ. de Navarra</li>
+                                <li><i class="fa-solid fa-certificate"></i>Especialización MIR Pediatría</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dr. López -->
+                    <div class="staff-card">
+                        <div class="staff-icon doc"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Dr. López</h3>
+                            <span class="staff-specialty spec-cardio">Cardiología</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-graduation-cap"></i>Univ. de Zaragoza</li>
+                                <li><i class="fa-solid fa-award"></i>Experto en cardiología clínica</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dra. Fernández -->
+                    <div class="staff-card">
+                        <div class="staff-icon doc"><i class="fa-solid fa-hand-dots"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Dra. Fernández</h3>
+                            <span class="staff-specialty spec-derma">Dermatología</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-graduation-cap"></i>Univ. de Barcelona</li>
+                                <li><i class="fa-solid fa-certificate"></i>Dermatóloga quirúrgica</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dr. Sánchez -->
+                    <div class="staff-card">
+                        <div class="staff-icon doc"><i class="fa-solid fa-bone"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Dr. Sánchez</h3>
+                            <span class="staff-specialty spec-trauma">Traumatología</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-graduation-cap"></i>Univ. de Salamanca</li>
+                                <li><i class="fa-solid fa-certificate"></i>Cirugía Ortopédica</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dra. Ruiz -->
+                    <div class="staff-card">
+                        <div class="staff-icon doc"><i class="fa-solid fa-person-breastfeeding"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Dra. Ruiz</h3>
+                            <span class="staff-specialty spec-gyn">Ginecología</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-graduation-cap"></i>Univ. Complutense</li>
+                                <li><i class="fa-solid fa-certificate"></i>Obstetricia y Salud Femenina</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 4rem 0 3rem;">
+                    <h2 style="color: var(--primary-dark); font-size: 2rem; margin-bottom: 1rem;"><i class="fa-solid fa-user-nurse"></i> Nuestro Equipo de Enfermería</h2>
+                    <p style="font-size: 1.1rem; color: var(--text-muted);">Profesionales dedicados al cuidado y seguimiento continuo del paciente.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+                    <!-- Enf. Lucía -->
+                    <div class="staff-card nurse-theme">
+                        <div class="staff-icon nurse"><i class="fa-solid fa-user-nurse"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Enf. Lucía</h3>
+                            <span class="staff-specialty spec-nurse">Enfermería General</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-certificate"></i>Grado en Enfermería</li>
+                                <li><i class="fa-solid fa-syringe"></i>Especialista en vacunación y curas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Enf. Pedro -->
+                    <div class="staff-card nurse-theme">
+                        <div class="staff-icon nurse"><i class="fa-solid fa-kit-medical"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Enf. Pedro</h3>
+                            <span class="staff-specialty spec-nurse">Urgencias</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-certificate"></i>Especialista en Soporte Vital</li>
+                                <li><i class="fa-solid fa-truck-medical"></i>Atención en Emergencias</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Enf. Marta -->
+                    <div class="staff-card nurse-theme">
+                        <div class="staff-icon nurse"><i class="fa-solid fa-baby"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Enf. Marta</h3>
+                            <span class="staff-specialty spec-nurse">Enfermería Pediátrica</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-certificate"></i>Grado en Enfermería</li>
+                                <li><i class="fa-solid fa-heart"></i>Cuidado Infantil y Vacunación</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Enf. Raúl -->
+                    <div class="staff-card nurse-theme">
+                        <div class="staff-icon nurse"><i class="fa-solid fa-mask-ventilator"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Enf. Raúl</h3>
+                            <span class="staff-specialty spec-nurse">Cuidados Críticos</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-certificate"></i>Experto en UCI</li>
+                                <li><i class="fa-solid fa-lungs"></i>Monitorización Compleja</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Enf. Carmen -->
+                    <div class="staff-card nurse-theme">
+                        <div class="staff-icon nurse"><i class="fa-solid fa-person-cane"></i></div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <h3 class="staff-name">Enf. Carmen</h3>
+                            <span class="staff-specialty spec-nurse">Geriatría</span>
+                            <ul class="staff-info">
+                                <li><i class="fa-solid fa-certificate"></i>Atención al Anciano</li>
+                                <li><i class="fa-solid fa-house-medical"></i>Cuidado Familiar</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="view-medications" class="view">
+            <div style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h1 style="color: var(--primary-dark); font-size: 2.5rem; margin-bottom: 1rem;"><i class="fa-solid fa-pills"></i> Catálogo de Medicamentos</h1>
+                    <p style="font-size: 1.1rem; color: var(--text-muted);">Listado completo de fármacos disponibles para prescripción y consulta.</p>
+                </div>
+                
+                <div class="med-page-grid" id="medications-page-list">
+                    <!-- Inyectado por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla Emergencias -->
+        <section id="view-emergency" class="view">
+            <div style="max-width: 900px; margin: 0 auto; padding: 2rem;">
+                <div class="emergency-card">
+                    <h2 style="color: #dc3545; font-size: 2rem;"><i class="fa-solid fa-phone-volume"></i> Centro de Urgencias 24h</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Si se trata de una emergencia vital, llame inmediatamente al:</p>
+                    <span class="emergency-number">112</span>
+                    <p style="font-weight: 600; color: var(--text-main);">Teléfono directo SGCMP: 941 000 000</p>
+                </div>
+
+                <div class="symptom-checker">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 1rem;"><i class="fa-solid fa-clipboard-check"></i> Asistente de Triaje Rápido</h3>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Seleccione los síntomas que presenta para recibir una recomendación preliminar:</p>
+                    
+                    <div class="symptom-grid">
+                        <label class="symptom-item">
+                            <input type="checkbox" name="symptom" value="fever"> Fiebre alta (>38.5)
+                        </label>
+                        <label class="symptom-item">
+                            <input type="checkbox" name="symptom" value="breath"> Dificultad para respirar
+                        </label>
+                        <label class="symptom-item">
+                            <input type="checkbox" name="symptom" value="chest"> Dolor en el pecho
+                        </label>
+                        <label class="symptom-item">
+                            <input type="checkbox" name="symptom" value="headache"> Dolor de cabeza severo
+                        </label>
+                        <label class="symptom-item">
+                            <input type="checkbox" name="symptom" value="cough"> Tos persistente
+                        </label>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="checkSymptoms()" style="background: var(--primary); width: 100%;"><i class="fa-solid fa-magnifying-glass"></i> Evaluar Situación</button>
+                    
+                    <div id="symptom-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla de Inicio -->
+        <section id="view-home" class="view active-view">
+            <div class="hero">
+                <h1 data-i18n="home-title">Bienvenido a SGCMP</h1>
+                <p data-i18n="home-subtitle">La plataforma moderna para gestionar tu salud. Por favor, selecciona tu perfil para continuar.</p>
+                <div class="role-selector">
+                    <div class="role-card" onclick="navigateTo('patient')">
+                        <i class="fa-solid fa-user-injured role-icon"></i>
+                        <h2 data-i18n="role-patient">Paciente</h2>
+                        <p data-i18n="role-patient-desc">Pide tu cita y consulta tu historial médico.</p>
+                    </div>
+                    <div class="role-card" onclick="navigateTo('login')">
+                        <i class="fa-solid fa-user-doctor role-icon"></i>
+                        <h2 data-i18n="role-doctor">Personal Médico</h2>
+                        <p data-i18n="role-doctor-desc">Accede a tu panel de gestión de consultas.</p>
+                    </div>
+                </div>
+
+                <!-- Sección de Contacto y Ubicación -->
+                <div class="contact-info" style="margin-top: 5rem; text-align: left; background: var(--card-bg); padding: 3rem; border-radius: var(--border-radius); box-shadow: var(--shadow); border: var(--glass-border);">
+                    <h2 style="color: var(--primary-dark); margin-bottom: 2rem; font-size: 1.8rem; text-align: center;">Otras formas de pedir cita y Contacto</h2>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 3rem; justify-content: center;">
+                        <!-- Columna de contacto -->
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fa-solid fa-address-book"></i> Información de Contacto</h3>
+                            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
+                                <li style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="background: var(--primary-light); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"><i class="fa-solid fa-phone"></i></div>
+                                    <div>
+                                        <strong style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Por teléfono:</strong><br>
+                                        <a href="tel:+34900123456" style="color: var(--primary-dark); text-decoration: none; font-size: 1.2rem; font-weight: 600;">900 123 456</a>
+                                    </div>
+                                </li>
+                                <li style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="background: var(--primary-light); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"><i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <strong style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Por correo electrónico:</strong><br>
+                                        <a href="mailto:citas@sgcmp-larioja.es" style="color: var(--primary-dark); text-decoration: none; font-size: 1.1rem; font-weight: 500;">citas@sgcmp-larioja.es</a>
+                                    </div>
+                                </li>
+                                <li style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="background: var(--primary-light); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"><i class="fa-solid fa-building"></i></div>
+                                    <div>
+                                        <strong style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Presencialmente:</strong><br>
+                                        <span style="color: var(--primary-dark); font-size: 1.1rem; font-weight: 500;">Mostrador principal (Planta Baja)</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Columna de mapa -->
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fa-solid fa-map-location-dot"></i> Nuestra Ubicación</h3>
+                            <p style="margin-bottom: 1rem; font-weight: 500; color: var(--text-main);">Centro Médico SGCMP - Logroño, La Rioja</p>
+                            <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 250px;">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47155.19702227181!2d-2.4839846067817457!3d42.46323115456385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5aab43849f2b87%3A0xa19ec614fb35a80!2sLogro%C3%B1o%2C%20La%20Rioja!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla Paciente -->
+        <section id="view-patient" class="view">
+            <div class="form-container">
+                <h2><i class="fa-regular fa-calendar-check"></i> Solicitar Cita Médica</h2>
+                <form id="appointment-form">
+                    <div class="input-group">
+                        <label for="patient-name">Nombre Completo</label>
+                        <input type="text" id="patient-name" required placeholder="Ej. Ana García">
+                    </div>
+                    <div class="input-group">
+                        <label for="health-card">Tarjeta Sanitaria (SIP)</label>
+                        <input type="text" id="health-card" required placeholder="1234567890">
+                    </div>
+                    <div class="input-group" style="display: flex; gap: 1rem;">
+                        <div style="flex: 1;">
+                            <label for="patient-phone">Teléfono Móvil</label>
+                            <input type="tel" id="patient-phone" required placeholder="600 000 000">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="patient-email">Correo Electrónico</label>
+                            <input type="email" id="patient-email" required placeholder="ejemplo@correo.com">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="doctor-select">Médico de Cabecera</label>
+                        <select id="doctor-select" required>
+                            <option value="">Seleccione a su médico...</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="display: flex; gap: 1rem;">
+                        <div style="flex: 1;">
+                            <label for="appointment-date">Día Deseado</label>
+                            <input type="date" id="appointment-date" required>
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="appointment-time">Hora (Disponibles)</label>
+                            <select id="appointment-time" required>
+                                <option value="">Seleccione primero un día...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="consultation-type">Tipo de Consulta</label>
+                        <select id="consultation-type" required>
+                            <option value="presencial">Presencial (En clínica)</option>
+                            <option value="video">Videoconsulta (Online)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="appointment-docs"><i class="fa-solid fa-paperclip"></i> Adjuntar Documentos (Análisis, informes, etc.)</label>
+                        <input type="file" id="appointment-docs" multiple style="padding: 0.5rem; background: var(--bg-color); border: 1px dashed var(--primary-light); cursor: pointer;">
+                        <small style="color: var(--text-muted); display: block; margin-top: 0.4rem;">Formatos aceptados: PDF, JPG, PNG (Máx. 5MB por archivo)</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="appointment-reason">Motivo de Consulta</label>
+                        <textarea id="appointment-reason" rows="3" required placeholder="Describa brevemente sus síntomas..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Confirmar Cita</button>
+                </form>
+                <div id="success-message" class="success-alert hidden">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <p>¡Cita solicitada con éxito! Su médico ha sido notificado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla Login Médico -->
+        <section id="view-login" class="view">
+            <div class="form-container" style="max-width: 450px;">
+                <h2 style="font-size: 1.5rem;"><i class="fa-solid fa-lock"></i> Acceso Personal Médico</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Por favor, ingrese sus credenciales para acceder al sistema SGCMP.</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="login-user">Usuario</label>
+                        <input type="text" id="login-user" required placeholder="Usuario del centro médico">
+                    </div>
+                    <div class="input-group">
+                        <label for="login-pass">Contraseña</label>
+                        <input type="password" id="login-pass" required placeholder="••••••••">
+                    </div>
+                    <div id="login-error" class="hidden" style="color: #dc3545; margin-bottom: 1rem; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; background: #ffe6e6; padding: 0.75rem; border-radius: 8px;">
+                        <i class="fa-solid fa-circle-exclamation"></i> Usuario o contraseña incorrectos.
+                    </div>
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                    <button type="button" onclick="navigateTo('home')" style="margin-top: 1rem; background: transparent; color: var(--text-main); border: 1px solid #ccc; width: 100%; padding: 1.1rem; font-size: 1.1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: var(--transition);">Volver atrás</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Pantalla Médico (Dashboard) -->
+        <section id="view-doctor" class="view">
+            <div class="dashboard">
+                <div class="dashboard-header" style="flex-direction: row; justify-content: space-between; align-items: center; text-align: left; background: var(--card-bg); padding: 1.5rem 2.5rem; border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 2rem; border: var(--glass-border);">
+                    <div>
+                        <h2 id="doctor-dashboard-title" style="margin-bottom: 0.2rem; font-size: 2rem;">Panel de Control - Dr. Martínez</h2>
+                        <p class="date-today" id="current-date" style="display: inline-block; margin-top: 0.5rem; font-size: 0.95rem;"></p>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div id="staff-status" style="display: flex; align-items: center; gap: 0.5rem; background: #e8f5e9; color: #2e7d32; padding: 0.5rem 1rem; border-radius: 30px; font-weight: 600; font-size: 0.85rem;">
+                            <span style="width: 10px; height: 10px; background: #4caf50; border-radius: 50%; animation: pulse-green 2s infinite;"></span>
+                            Sistema En Línea
+                        </div>
+                        <button onclick="logout()" class="btn-secondary" style="background: #fff0f0; color: #d32f2f; border: 1px solid #ffcdd2; padding: 0.6rem 1.2rem; border-radius: 12px; cursor: pointer; font-weight: 700; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-right-from-bracket"></i> Salir
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <div class="dashboard-grid">
+                    <!-- Tarjeta: Citas de la Semana -->
+                    <div class="dash-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                            <h3 style="margin:0; border:none; padding:0;"><i class="fa-solid fa-calendar-week"></i> Agenda Semanal</h3>
+                            <div style="display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 300px;">
+                                <div style="position: relative; flex: 1;">
+                                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;"></i>
+                                    <input type="text" id="search-apt" oninput="renderDashboard()" placeholder="Buscar paciente por nombre..." style="width: 100%; padding: 0.6rem 1rem 0.6rem 2.5rem; border: 1px solid var(--border-color); border-radius: 10px; outline: none; font-size: 0.9rem; background: var(--bg-color);">
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <label for="filter-date" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">Por día:</label>
+                                    <input type="date" id="filter-date" onchange="renderDashboard()" style="padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 10px; outline: none; font-family: inherit; color: var(--primary-dark); font-size: 0.9rem; background: var(--bg-color);">
+                                    <button onclick="document.getElementById('filter-date').value=''; renderDashboard();" style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.6rem 0.8rem; cursor: pointer; transition: var(--transition);" title="Limpiar filtro"><i class="fa-solid fa-times"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Barra de Resumen Rápido -->
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                            <div style="background: var(--bg-gradient-1); padding: 1rem; border-radius: 12px; text-align: center; border: 1px solid #bbdefb;">
+                                <div style="font-size: 0.75rem; color: var(--primary); font-weight: 700; text-transform: uppercase;">Pendientes Hoy</div>
+                                <div id="stats-pending-today" style="font-size: 1.5rem; font-weight: 800; color: var(--primary-dark);">0</div>
+                            </div>
+                            <div style="background: #e8f5e9; padding: 1rem; border-radius: 12px; text-align: center; border: 1px solid #c8e6c9;">
+                                <div style="font-size: 0.75rem; color: #2e7d32; font-weight: 700; text-transform: uppercase;">Atendidas Hoy</div>
+                                <div id="stats-attended-today" style="font-size: 1.5rem; font-weight: 800; color: #1b5e20;">0</div>
+                            </div>
+                            <div style="background: #fff3e0; padding: 1rem; border-radius: 12px; text-align: center; border: 1px solid #ffe0b2;">
+                                <div style="font-size: 0.75rem; color: #e65100; font-weight: 700; text-transform: uppercase;">Total Semana</div>
+                                <div id="stats-total-week" style="font-size: 1.5rem; font-weight: 800; color: #bf360c;">0</div>
+                            </div>
+                        </div>
+
+                        <ul class="appointment-list" id="doctor-appointments">
+                            <!-- Inyectado por JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Tarjeta: Pacientes Comunes -->
+                    <div class="dash-card">
+                        <h3><i class="fa-solid fa-users"></i> Pacientes Frecuentes</h3>
+                        <div class="patient-list" id="common-patients">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta: Catálogo de Medicamentos -->
+                    <div class="dash-card">
+                        <h3><i class="fa-solid fa-book-medical"></i> Catálogo Vademécum</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Haga clic en un medicamento para añadirlo automáticamente a la receta.</p>
+                        <div class="med-catalog" id="med-catalog-list" style="max-height: 300px; overflow-y: auto; padding-right: 0.5rem;">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta: Generar Receta -->
+                    <div class="dash-card">
+                        <h3><i class="fa-solid fa-file-prescription"></i> Generar Receta</h3>
+                        <form id="prescription-form">
+                            <div class="input-group" style="margin-bottom: 1rem;">
+                                <label for="presc-patient">Paciente</label>
+                                <input type="text" id="presc-patient" required placeholder="Nombre del paciente">
+                            </div>
+                            <div class="input-group" style="margin-bottom: 1rem;">
+                                <label for="presc-medication">Medicamento</label>
+                                <input type="text" id="presc-medication" required placeholder="Ej. Ibuprofeno 600mg">
+                            </div>
+                            <div class="input-group" style="margin-bottom: 1.5rem;">
+                                <label for="presc-dosage">Dosis e Instrucciones</label>
+                                <textarea id="presc-dosage" rows="2" required placeholder="Ej. 1 cada 8 horas durante 5 días"></textarea>
+                            </div>
+                            <div class="input-group" style="margin-bottom: 1.5rem;">
+                                <label for="presc-pharmacy"><i class="fa-solid fa-store-medical"></i> Farmacia Recomendada (Logroño, La Rioja)</label>
+                                <select id="presc-pharmacy" required>
+                                    <option value="">Seleccione la farmacia más cercana...</option>
+                                    <option value="Farmacia Gran Vía (Logroño centro)">Farmacia Gran Vía (Logroño centro)</option>
+                                    <option value="Farmacia El Espolón (24h)">Farmacia El Espolón (24h)</option>
+                                    <option value="Farmacia Lope de Vega">Farmacia Lope de Vega</option>
+                                    <option value="Farmacia Los Lirios">Farmacia Los Lirios</option>
+                                    <option value="Libre Elección (Cualquier farmacia de La Rioja)">Libre Elección (Cualquier farmacia de La Rioja)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-print"></i> Imprimir Receta</button>
+                        </form>
+                    </div>
+
+                <!-- Panel de Análisis Clínico (Nuevo - Posicionado al Final) -->
+                <div id="clinical-analysis-panel" style="grid-column: 1 / -1; margin-top: 2rem; background: #0f172a; border-radius: 20px; padding: 2.5rem; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 20px 50px rgba(0,0,0,0.4);">
+                    <!-- Header Bar -->
+                    <div style="background: #f8f9fa; border-radius: 12px; padding: 0.8rem 2rem; margin-bottom: 2.5rem; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #0056b3; margin: 0; font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fa-solid fa-chart-pie"></i> Análisis Clínico del Panel de Pacientes
+                        </h3>
+                        <div id="active-patient-tag" style="background: #0056b3; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-left: 1.5rem; display: none;">
+                            Paciente: <span id="active-patient-name">--</span>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+                        <!-- Tensión Arterial -->
+                        <div style="background: #f8f9fa; padding: 1.8rem; border-radius: 18px; border-left: 5px solid #4dabf5; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                            <span style="display: block; color: #64748b; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.6rem; letter-spacing: 0.5px;">Tensión Arterial</span>
+                            <div id="stat-bp" style="font-size: 2.2rem; font-weight: 800; color: #1e293b; margin-bottom: 0.4rem;">--/--</div>
+                            <span style="font-size: 0.85rem; color: #0f172a; font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fa-solid fa-check-circle" style="color: #2ecc71;"></i> Rango Estable
+                            </span>
+                        </div>
+                        <!-- Frecuencia Cardíaca -->
+                        <div style="background: #f8f9fa; padding: 1.8rem; border-radius: 18px; border-left: 5px solid #ff4757; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                            <span style="display: block; color: #64748b; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.6rem; letter-spacing: 0.5px;">Frecuencia Cardíaca</span>
+                            <div id="stat-hr" style="font-size: 2.2rem; font-weight: 800; color: #1e293b; margin-bottom: 0.4rem;">-- <small style="font-size: 1rem; opacity: 0.6;">bpm</small></div>
+                            <span style="font-size: 0.85rem; color: #0f172a; font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fa-solid fa-arrow-trend-up" style="color: #2ecc71;"></i> Normal
+                            </span>
+                        </div>
+                        <!-- Nivel Glucosa -->
+                        <div style="background: #f8f9fa; padding: 1.8rem; border-radius: 18px; border-left: 5px solid #2ecc71; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                            <span style="display: block; color: #64748b; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.6rem; letter-spacing: 0.5px;">Nivel Glucosa</span>
+                            <div id="stat-gl" style="font-size: 2.2rem; font-weight: 800; color: #1e293b; margin-bottom: 0.4rem;">-- <small style="font-size: 1rem; opacity: 0.6;">mg/dL</small></div>
+                            <span style="font-size: 0.85rem; color: #0f172a; font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fa-solid fa-check" style="color: #0f172a;"></i> Óptimo
+                            </span>
+                        </div>
+                        <!-- Peso -->
+                        <div style="background: #f8f9fa; padding: 1.8rem; border-radius: 18px; border-left: 5px solid #f1c40f; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                            <span style="display: block; color: #64748b; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.6rem; letter-spacing: 0.5px;">Peso del Paciente</span>
+                            <div id="stat-weight" style="font-size: 2.2rem; font-weight: 800; color: #1e293b; margin-bottom: 0.4rem;">-- <small style="font-size: 1rem; opacity: 0.6;">kg</small></div>
+                            <span style="font-size: 0.85rem; color: #ff4757; font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fa-solid fa-wave-square" style="color: #ff4757;"></i> Estable
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Datos Adicionales -->
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                        <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+                            <h4 style="margin: 0 0 1.2rem 0; color: #4dabf5; font-size: 1.1rem;"><i class="fa-solid fa-id-card"></i> Datos Biofísicos</h4>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <span style="color: #94a3b8; font-size: 0.9rem;">Edad:</span> 
+                                    <strong id="stat-age" style="color: white; font-size: 1.1rem;">--</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <span style="color: #94a3b8; font-size: 0.9rem;">Grupo Sanguíneo:</span> 
+                                    <strong id="stat-blood" style="color: white; font-size: 1.1rem;">--</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="color: #94a3b8; font-size: 0.9rem;">Estado General:</span> 
+                                    <span style="color: #2ecc71; font-weight: 700; font-size: 1rem;">ESTABLE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+                            <h4 style="margin: 0 0 1.2rem 0; color: #4dabf5; font-size: 1.1rem;"><i class="fa-solid fa-history"></i> Historial Reciente de Visitas</h4>
+                            <div id="stat-history" style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                <div style="text-align: center; padding: 2rem; opacity: 0.5;">
+                                    <i class="fa-solid fa-user-clock" style="font-size: 2.5rem; display: block; margin-bottom: 1rem;"></i>
+                                    Seleccione un paciente para ver su historial...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card" style="grid-column: 1 / -1; margin-top: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid #eef2f5; padding-bottom: 1rem;">
+                        <h3 style="margin: 0; border: none; padding: 0;"><i class="fa-solid fa-database"></i> Registro de Citas Atendidas (Historial)</h3>
+                        <button class="btn-secondary" onclick="descargarHistorial()" style="padding: 0.6rem 1.2rem; border-radius: 6px; border: 1px solid var(--primary); background: transparent; color: var(--primary); cursor: pointer; transition: all 0.3s; font-weight: 600;"><i class="fa-solid fa-download"></i> Exportar Base de Datos (CSV)</button>
+                    </div>
+                    <ul class="appointment-list" id="history-appointments" style="max-height: 300px; overflow-y: auto; padding-right: 0.5rem;">
+                        <!-- Inyectado por JS -->
+                    </ul>
+                </div>
+
+            </div><!-- end dashboard-grid -->
+            </div><!-- end dashboard -->
+        </section>
+    </main>
+
+    <!-- Plantilla para Imprimir Receta (Oculta por defecto) -->
+    <div id="print-prescription" class="print-only">
+        <div class="print-header">
+            <div class="print-logo"><i class="fa-solid fa-heart-pulse"></i> SGCMP</div>
+            <div class="print-clinic-info">
+                <strong>Sistema de Gestión de Consultas Médicas y Pacientes</strong><br>
+                Dr. Martínez - Médico de Familia<br>
+                Fecha: <span id="print-date"></span>
+            </div>
+        </div>
+        <div class="print-body">
+            <h2>RECETA MÉDICA</h2>
+            <div class="print-patient">
+                <strong>Paciente:</strong> <span id="print-patient-name"></span>
+            </div>
+            <div class="print-medication">
+                <strong>Medicamento:</strong> <span id="print-med-name"></span>
+            </div>
+            <div class="print-instructions" style="margin-bottom: 25px; font-size: 13pt;">
+                <strong>Instrucciones:</strong>
+                <p id="print-med-dosage" style="margin-top: 10px; padding: 15px; border: 1px dashed #000; min-height: 80px;"></p>
+            </div>
+            <div class="print-pharmacy" style="margin-bottom: 25px; font-size: 13pt;">
+                <strong>Farmacia Designada:</strong> <span id="print-pharmacy-name"></span>
+            </div>
+        </div>
+        <div class="print-footer">
+            <div class="signature-line">
+                Firma del Médico / Sello
+            </div>
+        </div>
+    </div>
+
+    <!-- Traductor de Google -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'es',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- Accesibilidad Pro Widget -->
+    <div class="a11y-widget">
+        <button class="a11y-btn" onclick="toggleA11yMenu()" aria-label="Menú de accesibilidad">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        <div class="a11y-menu" id="a11y-menu">
+            <div class="a11y-option" onclick="changeFontSize(1.1)">
+                <span>Aumentar Texto</span>
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="a11y-option" onclick="changeFontSize(0.9)">
+                <span>Disminuir Texto</span>
+                <i class="fa-solid fa-minus"></i>
+            </div>
+            <div class="a11y-option" onclick="toggleHighContrast()">
+                <span>Alto Contraste</span>
+                <i class="fa-solid fa-circle-half-stroke"></i>
+            </div>
+            <div class="a11y-option" onclick="toggleDyslexiaFont()">
+                <span>Lectura Fácil</span>
+                <i class="fa-solid fa-font"></i>
+            </div>
+            <div class="a11y-option" onclick="narratePage()">
+                <span>Asistente de Voz</span>
+                <i class="fa-solid fa-volume-high"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asistente Virtual SGCMP -->
+    <div class="chat-widget">
+        <button class="chat-btn" onclick="toggleChat()" aria-label="Abrir asistente virtual">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <span>Asistente SGCMP</span>
+                <button onclick="toggleChat()" style="background:transparent; border:none; color:white; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="msg msg-bot">¡Hola! 👋 Soy tu asistente virtual de SGCMP. ¿En qué puedo ayudarte hoy?</div>
+            </div>
+            <div class="chat-input-area">
+                <div class="chat-quick-btns">
+                    <button class="quick-btn" onclick="sendQuickMsg('¿Cómo pido una cita?')">Pedir Cita</button>
+                    <button class="quick-btn" onclick="sendQuickMsg('Tengo una emergencia')">Emergencia</button>
+                    <button class="quick-btn" onclick="sendQuickMsg('¿Dónde están los medicamentos?')">Medicamentos</button>
+                    <button class="quick-btn" onclick="sendQuickMsg('Opciones de accesibilidad')">Accesibilidad</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
